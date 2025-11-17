@@ -1,0 +1,77 @@
+{
+  "name": "pytomba",
+  "displayName": "Pytomba Language Support",
+  "description": "Suporte completo para a linguagem Pytomba - Python em português nordestino",
+  "version": "0.1.0",
+  "publisher": "pytomba",
+  "icon": "icon.png",
+  "engines": {
+    "vscode": "^1.74.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Linters"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "languages": [
+      {
+        "id": "pytomba",
+        "aliases": [
+          "Pytomba",
+          "pytomba"
+        ],
+        "extensions": [
+          ".pytomba"
+        ],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "pytomba",
+        "scopeName": "source.pytomba",
+        "path": "./syntaxes/pytomba.tmLanguage.json"
+      }
+    ],
+    "configuration": {
+      "title": "Pytomba",
+      "properties": {
+        "pytomba.linting.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Habilita detecção de erros"
+        },
+        "pytomba.format.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Habilita formatação automática"
+        }
+      }
+    },
+    "commands": [
+      {
+        "command": "pytomba.runFile",
+        "title": "Executar Arquivo Pytomba"
+      }
+    ]
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "package": "vsce package"
+  },
+  "devDependencies": {
+    "@types/node": "16.x",
+    "@types/vscode": "^1.74.0",
+    "@vscode/vsce": "^3.7.0",
+    "typescript": "^4.9.4"
+  },
+  "dependencies": {
+    "vscode-languageclient": "^8.1.0"
+  }
+}
