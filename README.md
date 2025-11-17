@@ -15,11 +15,11 @@ Pytomba é uma linguagem de programação que oferece toda a potência do Python
 
 ## Características
 
-- ✅ **Sintaxe completa em português** - Todos os comandos e palavras-chave traduzidos
-- ✅ **Compatível com Python** - Suporta todos os recursos principais (funções, classes, exceções, etc.)
-- ✅ **Interpretador próprio** - Execução direta de código Pytomba
-- ✅ **Biblioteca Python** - Pode ser importada e usada em projetos Python
-- ✅ **Extensão VSCode/Cursor** - Suporte completo com syntax highlighting e auto-complete
+- **Sintaxe completa em português** - Todos os comandos e palavras-chave traduzidos
+- **Compatível com Python** - Suporta todos os recursos principais (funções, classes, exceções, etc.)
+- **Interpretador próprio** - Execução direta de código Pytomba
+- **Biblioteca Python** - Pode ser importada e usada em projetos Python
+- **Extensão VSCode/Cursor** - Suporte completo com syntax highlighting e auto-complete
 
 ## Instalação
 
