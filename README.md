@@ -181,8 +181,4 @@ Este projeto está sob a licença MIT. Veja o arquivo `LICENSE` para mais detalh
 
 🚧 **Em desenvolvimento ativo** - A linguagem está funcional para a maioria dos casos de uso, com melhorias contínuas sendo adicionadas.
 
----
 
-<div align="center">
-  Feito com ❤️ para a comunidade brasileira de desenvolvedores
-</div>
