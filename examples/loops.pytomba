@@ -1,0 +1,20 @@
+mostra("Contando de 1 até 5:")
+para i em intervalo(1, 6):
+    mostra(i)
+
+mostra("\nNúmeros pares:")
+para i em intervalo(0, 10, 2):
+    mostra(i)
+
+mostra("\nLista de frutas:")
+frutas = ["maçã", "banana", "laranja"]
+para fruta em frutas:
+    mostra(f"  - {fruta}")
+
+mostra("\nContagem regressiva:")
+contador = 5
+enquanto contador > 0:
+    mostra(contador)
+    contador = contador - 1
+mostra("Acabou!")
+

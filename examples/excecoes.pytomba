@@ -1,0 +1,28 @@
+definir dividir(a, b):
+    tenta:
+        resultado = a / b
+        retorna resultado
+    exceto ZeroDivisionError:
+        mostra("Oxe, não dá pra dividir por zero, cabaço!")
+        retorna Nada
+    exceto Exception como e:
+        mostra(f"Deu algum erro: {e}")
+        retorna Nada
+
+mostra(dividir(10, 2))
+mostra(dividir(10, 0))
+mostra(dividir(10, 5))
+
+definir acessar_lista(lista, indice):
+    tenta:
+        retorna lista[indice]
+    exceto IndexError:
+        mostra(f"Índice {indice} não existe na lista")
+        retorna Nada
+    finalmente:
+        mostra("Tentativa de acesso concluída")
+
+numeros = [1, 2, 3, 4, 5]
+mostra(acessar_lista(numeros, 2))
+mostra(acessar_lista(numeros, 10))
+

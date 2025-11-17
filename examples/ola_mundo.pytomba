@@ -1,0 +1,4 @@
+mostra("Oxe, mundo! Tudo bem?")
+
+nome = pega("Qual é o seu nome? ")
+mostra(f"Prazer em te conhecer, {nome}!")

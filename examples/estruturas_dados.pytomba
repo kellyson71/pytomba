@@ -1,0 +1,23 @@
+lista = [1, 2, 3, 4, 5]
+mostra(f"Lista: {lista}")
+mostra(f"Tamanho: {tamanho(lista)}")
+
+dicionario = {"nome": "João", "idade": 30, "cidade": "Recife"}
+mostra(f"Dicionário: {dicionario}")
+mostra(f"Nome: {dicionario['nome']}")
+
+conjunto = {1, 2, 3, 4, 5}
+mostra(f"Conjunto: {conjunto}")
+
+tupla = (1, 2, 3)
+mostra(f"Tupla: {tupla}")
+
+lista_nomes = ["Maria", "José", "Ana", "Pedro"]
+mostra("\nNomes na lista:")
+para nome em lista_nomes:
+    mostra(f"  - {nome}")
+
+mostra("\nNúmeros de 0 a 9:")
+para i em intervalo(10):
+    mostra(i)
+

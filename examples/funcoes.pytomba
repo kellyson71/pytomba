@@ -1,0 +1,19 @@
+definir saudacao(nome):
+    se nome:
+        mostra(f"Oxe, {nome}! Tudo bem?")
+    senao:
+        mostra("E aí, cabaço!")
+
+definir soma(a, b):
+    retorna a + b
+
+definir fatorial(n):
+    se n <= 1:
+        retorna 1
+    senao:
+        retorna n * fatorial(n - 1)
+
+saudacao("João")
+mostra(soma(5, 3))
+mostra(fatorial(5))
+

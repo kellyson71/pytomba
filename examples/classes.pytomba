@@ -1,0 +1,19 @@
+classe Pessoa:
+    definir __init__(self, nome, idade):
+        self.nome = nome
+        self.idade = idade
+    
+    definir apresentar(self):
+        mostra(f"Oxe, eu sou {self.nome} e tenho {self.idade} anos")
+    
+    definir fazer_aniversario(self):
+        self.idade = self.idade + 1
+        mostra(f"{self.nome} fez aniversário! Agora tem {self.idade} anos")
+
+pessoa1 = Pessoa("Maria", 25)
+pessoa1.apresentar()
+pessoa1.fazer_aniversario()
+
+pessoa2 = Pessoa("José", 30)
+pessoa2.apresentar()
+

@@ -1,0 +1,29 @@
+idade = 20
+
+se idade < 18:
+    mostra("Você é menor de idade")
+senao_se idade < 65:
+    mostra("Você é adulto")
+senao:
+    mostra("Você é idoso")
+
+nota = 85
+
+se nota >= 90:
+    mostra("Excelente!")
+senao_se nota >= 70:
+    mostra("Bom!")
+senao_se nota >= 50:
+    mostra("Regular")
+senao:
+    mostra("Precisa melhorar")
+
+temperatura = 25
+
+se temperatura > 30:
+    mostra("Está quente demais!")
+senao_se temperatura < 10:
+    mostra("Está frio demais!")
+senao:
+    mostra("Temperatura agradável")
+
