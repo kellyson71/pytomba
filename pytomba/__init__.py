@@ -1,21 +1,11 @@
-from .lexer import Lexer
-from .parser import Parser
-from .interpreter import Interpretador
+from .cli import executar_codigo, translate
 
 def executar(codigo: str):
-    lexer = Lexer(codigo)
-    tokens = lexer.tokenizar()
-    
-    parser = Parser(tokens)
-    ast = parser.parse()
-    
-    interpretador = Interpretador()
-    return interpretador.executar(ast)
+    executar_codigo(codigo)
 
 def executar_arquivo(caminho: str):
     with open(caminho, 'r', encoding='utf-8') as f:
         codigo = f.read()
-    return executar(codigo)
+    executar_codigo(codigo, caminho)
 
-__all__ = ['executar', 'executar_arquivo', 'Lexer', 'Parser', 'Interpretador']
-
+__all__ = ['executar', 'executar_arquivo', 'translate']
