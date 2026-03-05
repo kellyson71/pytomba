@@ -1,4 +1,4 @@
-mostra("Oxe, mundo! Tudo bem?")
+defina saudacao():
+    imprima("Olá, Mundo Pytomba!")
 
-nome = pega("Qual é o seu nome? ")
-mostra(f"Prazer em te conhecer, {nome}!")
+saudacao()
