@@ -1,0 +1,4 @@
+defina somar(a, b):
+    retorne a + b
+
+imprima("A soma de 5 e 10 é:", somar(5, 10))
