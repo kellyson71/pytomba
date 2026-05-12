@@ -1,0 +1,12 @@
+tente:
+    com abrir("meu_arquivo.txt", "w") como arquivo:
+        arquivo.escreva("Bem-vindo ao Pytomba!\n")
+        arquivo.escreva("Essa é uma linguagem incrível.\n")
+    imprima("Arquivo gravado com sucesso!")
+pegue Exception como erro:
+    imprima("Ocorreu um erro ao gravar:", erro)
+
+imprima("Agora vamos ler o arquivo:")
+com abrir("meu_arquivo.txt", "r") como arquivo:
+    conteudo = arquivo.leia()
+    imprima(conteudo)
