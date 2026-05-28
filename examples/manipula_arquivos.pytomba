@@ -10,3 +10,4 @@ imprima("Agora vamos ler o arquivo:")
 com abrir("meu_arquivo.txt", "r") como arquivo:
     conteudo = arquivo.leia()
     imprima(conteudo)
+# Tratamento adicionado
