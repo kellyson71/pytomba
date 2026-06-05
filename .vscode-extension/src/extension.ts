@@ -22,44 +22,32 @@ export function activate(context: vscode.ExtensionContext) {
         lines.forEach((line, index) => {
             const lineNumber = index;
             const trimmedLine = line.trim();
+            if (trimmedLine.length === 0 || trimmedLine.startsWith('#')) return;
 
-            if (trimmedLine.startsWith('definir ') || trimmedLine.startsWith('faz ')) {
-                if (!trimmedLine.includes(':')) {
-                    diagnostics.push({
-                        code: '',
-                        message: 'Função deve terminar com ":"',
-                        range: new vscode.Range(lineNumber, 0, lineNumber, line.length),
-                        severity: vscode.DiagnosticSeverity.Error,
-                        source: 'pytomba'
-                    });
-                }
-            }
-
-            if (trimmedLine.startsWith('se ') || trimmedLine.startsWith('para ') || trimmedLine.startsWith('enquanto ')) {
-                if (!trimmedLine.includes(':')) {
-                    diagnostics.push({
-                        code: '',
-                        message: 'Statement deve terminar com ":"',
-                        range: new vscode.Range(lineNumber, 0, lineNumber, line.length),
-                        severity: vscode.DiagnosticSeverity.Error,
-                        source: 'pytomba'
-                    });
-                }
-            }
-
-            const palavrasChave = ['definir', 'faz', 'se', 'para', 'enquanto', 'classe'];
-            palavrasChave.forEach(palavra => {
-                const regex = new RegExp(`\\b${palavra}\\s+[^:]+$`);
+            const blocosControle = ['defina', 'se', 'senaose', 'senao', 'para', 'enquanto', 'classe'];
+            
+            blocosControle.forEach(palavra => {
+                const regex = new RegExp(`^${palavra}\\b`);
                 if (regex.test(trimmedLine) && !trimmedLine.endsWith(':')) {
                     diagnostics.push({
                         code: '',
-                        message: `Esperado ":" após ${palavra}`,
+                        message: `Erro de sintaxe: O bloco "${palavra}" deve terminar com ":"`,
                         range: new vscode.Range(lineNumber, 0, lineNumber, line.length),
                         severity: vscode.DiagnosticSeverity.Error,
                         source: 'pytomba'
                     });
                 }
             });
+            
+            if (trimmedLine.startsWith('imprima ') && (!trimmedLine.includes('(') || !trimmedLine.includes(')'))) {
+                diagnostics.push({
+                    code: '',
+                    message: "A função 'imprima' requer parênteses: imprima()",
+                    range: new vscode.Range(lineNumber, 0, lineNumber, line.length),
+                    severity: vscode.DiagnosticSeverity.Error,
+                    source: 'pytomba'
+                });
+            }
         });
 
         diagnosticCollection.set(document.uri, diagnostics);
@@ -83,7 +71,7 @@ export function activate(context: vscode.ExtensionContext) {
         }
 
         const terminal = vscode.window.createTerminal('Pytomba');
-        terminal.sendText(`python -m pytomba "${filePath}"`);
+        terminal.sendText(`pytomba "${filePath}"`);
         terminal.show();
     });
 
@@ -94,22 +82,21 @@ export function activate(context: vscode.ExtensionContext) {
             const completions: vscode.CompletionItem[] = [];
 
             const palavrasChave = [
-                { label: 'definir', kind: vscode.CompletionItemKind.Keyword, detail: 'Define uma função' },
-                { label: 'faz', kind: vscode.CompletionItemKind.Keyword, detail: 'Define uma função' },
+                { label: 'defina', kind: vscode.CompletionItemKind.Keyword, detail: 'Define uma função' },
                 { label: 'se', kind: vscode.CompletionItemKind.Keyword, detail: 'Condicional if' },
-                { label: 'senao_se', kind: vscode.CompletionItemKind.Keyword, detail: 'Condicional elif' },
+                { label: 'senaose', kind: vscode.CompletionItemKind.Keyword, detail: 'Condicional elif' },
                 { label: 'senao', kind: vscode.CompletionItemKind.Keyword, detail: 'Condicional else' },
                 { label: 'para', kind: vscode.CompletionItemKind.Keyword, detail: 'Loop for' },
+                { label: 'em', kind: vscode.CompletionItemKind.Keyword, detail: 'In' },
                 { label: 'enquanto', kind: vscode.CompletionItemKind.Keyword, detail: 'Loop while' },
-                { label: 'retorna', kind: vscode.CompletionItemKind.Keyword, detail: 'Retorna valor' },
-                { label: 'devolve', kind: vscode.CompletionItemKind.Keyword, detail: 'Retorna valor' },
-                { label: 'quebra', kind: vscode.CompletionItemKind.Keyword, detail: 'Break' },
-                { label: 'continua', kind: vscode.CompletionItemKind.Keyword, detail: 'Continue' },
-                { label: 'tenta', kind: vscode.CompletionItemKind.Keyword, detail: 'Try' },
-                { label: 'exceto', kind: vscode.CompletionItemKind.Keyword, detail: 'Except' },
+                { label: 'retorne', kind: vscode.CompletionItemKind.Keyword, detail: 'Retorna valor' },
+                { label: 'pare', kind: vscode.CompletionItemKind.Keyword, detail: 'Break' },
+                { label: 'continue', kind: vscode.CompletionItemKind.Keyword, detail: 'Continue' },
+                { label: 'tente', kind: vscode.CompletionItemKind.Keyword, detail: 'Try' },
+                { label: 'pegue', kind: vscode.CompletionItemKind.Keyword, detail: 'Except' },
                 { label: 'finalmente', kind: vscode.CompletionItemKind.Keyword, detail: 'Finally' },
                 { label: 'classe', kind: vscode.CompletionItemKind.Keyword, detail: 'Define uma classe' },
-                { label: 'importa', kind: vscode.CompletionItemKind.Keyword, detail: 'Import' },
+                { label: 'importe', kind: vscode.CompletionItemKind.Keyword, detail: 'Import' },
                 { label: 'de', kind: vscode.CompletionItemKind.Keyword, detail: 'From' },
                 { label: 'como', kind: vscode.CompletionItemKind.Keyword, detail: 'As' }
             ];
@@ -121,19 +108,19 @@ export function activate(context: vscode.ExtensionContext) {
             });
 
             const funcoesBuiltin = [
-                { label: 'mostra', detail: 'print() - Imprime no console' },
-                { label: 'escreve', detail: 'print() - Imprime no console' },
+                { label: 'imprima', detail: 'print() - Imprime no console' },
                 { label: 'tamanho', detail: 'len() - Retorna tamanho' },
                 { label: 'intervalo', detail: 'range() - Cria intervalo' },
-                { label: 'pega', detail: 'input() - Lê entrada' },
-                { label: 'entrada', detail: 'input() - Lê entrada' },
                 { label: 'texto', detail: 'str() - Converte para string' },
                 { label: 'inteiro', detail: 'int() - Converte para inteiro' },
-                { label: 'decimal', detail: 'float() - Converte para float' },
+                { label: 'flutuante', detail: 'float() - Converte para float' },
+                { label: 'booleano', detail: 'bool() - Converte para booleano' },
                 { label: 'lista', detail: 'list() - Cria lista' },
                 { label: 'dicionario', detail: 'dict() - Cria dicionário' },
                 { label: 'conjunto', detail: 'set() - Cria conjunto' },
-                { label: 'tupla', detail: 'tuple() - Cria tupla' }
+                { label: 'abrir', detail: 'open() - Abre arquivo' },
+                { label: 'leia', detail: 'read() - Lê do arquivo' },
+                { label: 'escreva', detail: 'write() - Escreve no arquivo' }
             ];
 
             funcoesBuiltin.forEach(item => {
@@ -144,12 +131,9 @@ export function activate(context: vscode.ExtensionContext) {
             });
 
             const valoresEspeciais = [
-                { label: 'Nada', detail: 'None' },
-                { label: 'Nenhum', detail: 'None' },
-                { label: 'Verdadeiro', detail: 'True' },
-                { label: 'E', detail: 'True' },
-                { label: 'Falso', detail: 'False' },
-                { label: 'Nao', detail: 'False' }
+                { label: 'nulo', detail: 'None' },
+                { label: 'verdadeiro', detail: 'True' },
+                { label: 'falso', detail: 'False' }
             ];
 
             valoresEspeciais.forEach(item => {
@@ -166,4 +150,3 @@ export function activate(context: vscode.ExtensionContext) {
 }
 
 export function deactivate() {}
-

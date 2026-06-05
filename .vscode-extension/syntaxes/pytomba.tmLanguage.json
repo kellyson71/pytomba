@@ -39,15 +39,15 @@
       "patterns": [
         {
           "name": "keyword.control.pytomba",
-          "match": "\\b(definir|faz|se|senao_se|senao|para|enquanto|retorna|devolve|quebra|para_ai|continua|passa|deixa_ai|tenta|exceto|finalmente|levanta|joga|afirma|garante|com|importa|de|como|classe|global|nao_local|del)\\b"
+          "match": "\\b(defina|se|senaose|senao|para|enquanto|retorne|pare|continue|passar|tente|pegue|finalmente|levante|com|importe|de|como|classe|global)\\b"
         },
         {
           "name": "constant.language.pytomba",
-          "match": "\\b(Nada|Nenhum|Verdadeiro|E|Falso|Nao)\\b"
+          "match": "\\b(nulo|verdadeiro|falso)\\b"
         },
         {
           "name": "keyword.operator.logical.pytomba",
-          "match": "\\b(e|ou|nao|em|eh|nao_em|nao_eh)\\b"
+          "match": "\\b(e|ou|nao|em)\\b"
         }
       ]
     },
@@ -133,7 +133,7 @@
       "patterns": [
         {
           "name": "support.function.builtin.pytomba",
-          "match": "\\b(mostra|escreve|tamanho|intervalo|pega|entrada|texto|inteiro|decimal|lista|dicionario|conjunto|tupla|tipo|abre|fecha|itera|proximo|enumera|zipa|mapa|filtra|maximo|minimo|absoluto|arredonda|ordena|reverte|qualquer|todos)\\b"
+          "match": "\\b(imprima|tamanho|intervalo|inteiro|texto|flutuante|booleano|lista|dicionario|conjunto|abrir|leia|escreva)\\b"
         },
         {
           "name": "entity.name.function.pytomba",
