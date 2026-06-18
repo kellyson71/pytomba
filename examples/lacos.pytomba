@@ -1,0 +1,10 @@
+imprima("Contando ate 5:")
+para numero em intervalo(1, 6):
+    imprima(numero)
+
+imprima("Contagem regressiva:")
+contador = 3
+enquanto contador > 0:
+    imprima(contador)
+    contador = contador - 1
+imprima("Fogo!")
