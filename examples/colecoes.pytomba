@@ -1,0 +1,2 @@
+meu_dicionario = {"chave": "valor"}
+imprima(meu_dicionario)
