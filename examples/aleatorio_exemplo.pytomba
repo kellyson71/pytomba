@@ -1,0 +1,2 @@
+importe aleatorio
+imprima("Numero da sorte:", aleatorio.randint(1, 100))
