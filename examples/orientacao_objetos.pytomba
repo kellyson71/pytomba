@@ -1,0 +1,13 @@
+classe Animal:
+    defina __init__(self, nome):
+        self.nome = nome
+    
+    defina falar(self):
+        passar
+
+classe Cachorro(Animal):
+    defina falar(self):
+        imprima(f"{self.nome} diz: Au au!")
+
+rex = Cachorro("Rex")
+rex.falar()
