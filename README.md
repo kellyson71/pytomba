@@ -1,5 +1,11 @@
 # Pytomba
 
+<div align="center">
+  <img src="assets/logo.png" alt="Pytomba Logo" width="200"/>
+  
+  **Linguagem de programação educativa em português (PT-BR) baseada em Python**
+</div>
+
 Pytomba e uma linguagem de programacao educativa baseada em Python, com palavras-chave em portugues (PT-BR). O objetivo principal e facilitar o aprendizado de logica de programacao, utilizando todo o poder e as ferramentas nativas do Python.
 
 ## Como Funciona
@@ -15,6 +21,11 @@ pip install -e .
 ```
 
 Isso instalara o comando `pytomba` no seu sistema.
+
+## Demonstração
+
+![Exemplo de execução do Pytomba](docs/images/print1.png)
+![Outro exemplo de execução](docs/images/print2.png)
 
 ## Executando um Codigo
 
